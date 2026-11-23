@@ -94,7 +94,7 @@ export function ImpersonationBanner({ userName, roleName, startedAt, exitPath }:
         </div>
 
         <div className="flex flex-col leading-tight min-w-0">
-          <span className="text-[10px] uppercase tracking-[0.22em] text-primary font-medium">Sessão assumida</span>
+          <span className="text-[10px] uppercase tracking-[0.22em] text-[color:var(--accent,var(--primary))] font-medium">Sessão assumida</span>
           <span className="text-sm font-semibold truncate">
             {userName}
             {roleName && <span className="ml-2 text-[11px] font-normal text-white/55 tracking-wide">{roleName}</span>}
@@ -109,7 +109,7 @@ export function ImpersonationBanner({ userName, roleName, startedAt, exitPath }:
           type="button"
           onClick={handleExit}
           disabled={isPending}
-          className="group ml-auto shrink-0 inline-flex items-center gap-2 rounded-full bg-white text-primary-foreground hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all duration-200 px-4 py-1.5 text-xs font-semibold tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
+          className="group ml-auto shrink-0 inline-flex items-center gap-2 rounded-full bg-white text-brand hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all duration-200 px-4 py-1.5 text-xs font-semibold tracking-wide disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <LuLogOut size={13} className="opacity-80 group-hover:opacity-100" />
           <span>{isPending ? 'Encerrando…' : 'Devolver identidade'}</span>
