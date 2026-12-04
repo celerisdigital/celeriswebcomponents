@@ -82,14 +82,5 @@ export function getPasswordRuleLabel(rule: PasswordRule, policy: PasswordPolicy)
 export function getPasswordPolicyError(password: string, policy?: PasswordPolicy | null) {
   if (!policy) return null
 
-  const violations = checkPassword(password, policy)
-  if (violations.length === 0) return null
-
-  const descriptions = violations.map((rule) => {
-    const label = getPasswordRuleLabel(rule, policy)
-
-    return label.charAt(0).toLowerCase() + label.slice(1)
-  })
-
-  return `A senha não atende às regras do perfil: ${descriptions.join('; ')}.`
+  return checkPassword(password, policy).length > 0 ? 'A senha não atende às regras do perfil.' : null
 }
