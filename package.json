@@ -1,6 +1,6 @@
 {
   "name": "@celerisdigital/celeriswebcomponents",
-  "version": "3.4.2",
+  "version": "3.5.0",
   "description": "Telas compartilhadas entre as aplicações internas da Celeris",
   "license": "UNLICENSED",
   "repository": {
@@ -26,7 +26,8 @@
     "./drive": "./src/modules/drive/index.ts",
     "./informatives": "./src/modules/informatives/index.ts",
     "./users": "./src/modules/users/index.ts",
-    "./profile": "./src/modules/profile/index.ts"
+    "./profile": "./src/modules/profile/index.ts",
+    "./password-policy": "./src/entities/password-policy/index.ts"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",

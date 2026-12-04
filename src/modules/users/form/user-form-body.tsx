@@ -1,13 +1,14 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import type { FieldErrors, UseFormRegister } from 'react-hook-form'
+import { useWatch, type FieldErrors, type UseFormRegister } from 'react-hook-form'
 import { LuLoader } from 'react-icons/lu'
 import { Button, Checkbox, Field, Input, Section, Select } from '../../../ui'
 import { digitsOnly, maskCNPJ, maskCPF } from '../../../lib/format'
 import { UserSearchSelect } from '../../../entities/users/user-search-select'
 import { AddressSection, BankAccountSection, PhoneSection, useBankHolder, useDocumentLookup } from '../../../entities/users/form'
 import type { RoleConfig, RoleFull } from '../../../entities/roles/types'
+import { PasswordRulesChecklist } from '../../../entities/password-policy'
 import type { IFinanceLevel } from '../types'
 import { AttachmentsField } from './attachments-field'
 import { EditAttachmentsField } from './edit-attachments-field'
@@ -85,6 +86,7 @@ export function UserFormBody({
   const { loading: documentLoading, lookup: lookupDocument } = useDocumentLookup()
   const holder = useBankHolder()
   const [nameLocked, setNameLocked] = useState(false)
+  const password = useWatch({ name: 'password' }) as string | undefined
 
   const canEditParent = !checkMigrateUsersPermission || canMigrate
   const showParentSection = (myRoleIsParent || parentRoleOptions.length > 0) && canEditParent
@@ -209,9 +211,12 @@ export function UserFormBody({
           <Field label="E-mail *" error={errors.email?.message}>
             <Input {...register('email')} type="email" placeholder="email@exemplo.com" maxLength={128} />
           </Field>
-          <Field label={passwordLabel} error={errors.password?.message}>
-            <Input {...register('password')} type="password" maxLength={80} placeholder={passwordPlaceholder} autoComplete="new-password" />
-          </Field>
+          <div className="flex flex-col gap-2">
+            <Field label={passwordLabel} error={errors.password?.message}>
+              <Input {...register('password')} type="password" maxLength={80} placeholder={passwordPlaceholder} autoComplete="new-password" />
+            </Field>
+            <PasswordRulesChecklist policy={selectedRole?.passwordPolicy} password={password ?? ''} showErrors={!!errors.password} />
+          </div>
         </div>
       </Section>
 

@@ -1,3 +1,5 @@
+import type { PasswordPolicy } from '../password-policy/types'
+
 export interface RoleConfig {
   fields: {
     address?: boolean
@@ -24,5 +26,6 @@ export interface RoleFull {
   level: number
   organizationId?: number | null
   config: RoleConfig
+  passwordPolicy?: PasswordPolicy
   parents: RoleParent[]
 }

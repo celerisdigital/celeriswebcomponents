@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Field, Input, Section } from '../../ui'
 import { digitsOnly } from '../../lib/format'
 import { AddressSection, BankAccountSection, PhoneSection } from '../../entities/users/form'
+import { getPasswordPolicyError, PasswordRulesChecklist, type PasswordPolicy } from '../../entities/password-policy'
 import { updateMeErrorMessage } from './errors'
 import { useUpdateMe } from './mutations'
 import { toUpdateMePayload } from './payload'
@@ -16,9 +17,10 @@ import type { IMe, ProfileRoleConfig } from './types'
 interface Props {
   me: IMe
   roleConfig: ProfileRoleConfig
+  passwordPolicy: PasswordPolicy | null
 }
 
-export function ProfileScreen({ me, roleConfig }: Props) {
+export function ProfileScreen({ me, roleConfig, passwordPolicy }: Props) {
   const router = useRouter()
   const updateMe = useUpdateMe()
   const [success, setSuccess] = useState(false)
@@ -30,16 +32,26 @@ export function ProfileScreen({ me, roleConfig }: Props) {
   })
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
   } = form
+  const password = useWatch({ control, name: 'password' })
 
   const fields = roleConfig.fields
   const isPJ = digitsOnly(me.document).length === 14
 
   async function onSubmit(values: ProfileValues) {
     setSuccess(false)
+
+    const passwordPolicyError = values.password ? getPasswordPolicyError(values.password, passwordPolicy) : null
+
+    if (passwordPolicyError) {
+      setError('password', { message: passwordPolicyError })
+
+      return
+    }
 
     try {
       await updateMe.mutateAsync(toUpdateMePayload(values))
@@ -81,15 +93,18 @@ export function ProfileScreen({ me, roleConfig }: Props) {
                 autoComplete="current-password"
               />
             </Field>
-            <Field label="Nova senha" error={errors.password?.message}>
-              <Input
-                {...register('password')}
-                type="password"
-                maxLength={80}
-                placeholder="Deixe em branco para não alterar"
-                autoComplete="new-password"
-              />
-            </Field>
+            <div className="flex flex-col gap-2">
+              <Field label="Nova senha" error={errors.password?.message}>
+                <Input
+                  {...register('password')}
+                  type="password"
+                  maxLength={80}
+                  placeholder="Deixe em branco para não alterar"
+                  autoComplete="new-password"
+                />
+              </Field>
+              <PasswordRulesChecklist policy={passwordPolicy} password={password} showErrors={!!errors.password} />
+            </div>
           </div>
         </Section>
 

@@ -16,7 +16,8 @@ export function ProfileLoader({ viewerRole }: { viewerRole: string }) {
   if (!me.isFetchedAfterMount || !me.data || roles.isPending) return <ProfileSkeleton />
 
   // Sem perfis (erro) ou perfil fora da lista: só os campos básicos, como antes
-  const roleConfig = roles.data?.find((role) => role.id === viewerRole)?.config ?? NO_ROLE_CONFIG
+  const viewerRoleFull = roles.data?.find((role) => role.id === viewerRole)
+  const roleConfig = viewerRoleFull?.config ?? NO_ROLE_CONFIG
 
-  return <ProfileScreen me={me.data} roleConfig={roleConfig} />
+  return <ProfileScreen me={me.data} roleConfig={roleConfig} passwordPolicy={viewerRoleFull?.passwordPolicy ?? null} />
 }

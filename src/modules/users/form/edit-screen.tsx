@@ -7,6 +7,7 @@ import { Button, Field, Select } from '../../../ui'
 import { digitsOnly, formatDocument } from '../../../lib/format'
 import { useBack } from '../../../lib/use-back'
 import { useRoles } from '../../../entities/roles/queries'
+import { getPasswordPolicyError } from '../../../entities/password-policy'
 import { toAddressValues, toBankAccountValues, toPhoneValue } from '../../../entities/users/form'
 import type { UserOption } from '../../../entities/users/types'
 import type { OrganizationOption, Viewer } from '../../../types'
@@ -112,6 +113,14 @@ export function UserEditScreen({
   }
 
   async function onSubmit(values: UpdateUserValues) {
+    const passwordPolicyError = values.password ? getPasswordPolicyError(values.password, selectedRole?.passwordPolicy) : null
+
+    if (passwordPolicyError) {
+      setError('password', { message: passwordPolicyError })
+
+      return
+    }
+
     if (fields.attachments && attachmentIds.length === 0) {
       setAttachmentError('É obrigatório enviar pelo menos um documento.')
 
